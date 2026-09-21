@@ -1,0 +1,15 @@
+{
+  "admin": {
+    "password": "240be518fabd2724ddb6f04eeb1da5967448d7e831c08c8fa822809f74c720a9",
+    "role": "Admin"
+  },
+  "employee": {
+    "password": "e03d3ec8d5035f8721f5dc64546e59ed790dbcb3b7b598fe57057ccd7b683b00",
+    "role": "Employee"
+  },
+  "Rajiya": {
+    "password": "7fe845edb4ce71141e0ff305ba919ebe99d5ab566b2eb6e892bebcf6d3be9946",
+    "role": "Employee",
+    "name": "RajiyaBegam"
+  }
+}
