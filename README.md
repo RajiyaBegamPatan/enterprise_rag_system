@@ -218,3 +218,51 @@ Aditya University
 The Secure Offline AI-Based Enterprise Knowledge System Using RAG provides an AI-powered approach for retrieving information from enterprise documents.
 
 By combining document processing, vector embeddings, FAISS-based semantic search, Retrieval-Augmented Generation, and a local Ollama LLM, the system enables users to interact with enterprise knowledge through natural-language queries while keeping the processing environment local and offline.
+# Secure Offline AI-Based Knowledge System
+
+## About the Project
+
+This project is an AI-based knowledge management system that allows employees to upload PDF documents and ask questions about their content.
+
+It uses Retrieval-Augmented Generation (RAG) to retrieve relevant information and generate answers based on uploaded documents.
+
+The system runs locally using Ollama, helping protect company data and maintain privacy.
+
+## Key Features
+
+- Secure user authentication (Login and Signup)
+- PDF document upload
+- AI-powered question answering
+- Retrieval-Augmented Generation (RAG)
+- Local AI processing using Ollama
+- Offline knowledge management
+- Privacy-focused architecture
+
+## Technologies Used
+
+- Python
+- Streamlit
+- Sentence Transformers
+- FAISS
+- Ollama
+- PyPDF
+
+## Installation
+
+1. Clone or download the project.
+2. Install the required dependencies:
+
+```bash
+pip install -r requirements.txt
+```
+
+3. Install and start Ollama.
+4. Run the application:
+
+```bash
+streamlit run app.py
+```
+
+## Project Goal
+
+To provide a secure, private, and offline AI-powered knowledge management system for enterprise organizations.

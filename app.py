@@ -2,10 +2,8 @@ import os
 import streamlit as st
 from pypdf import PdfReader
 from sentence_transformers import SentenceTransformer
-import faiss
 import numpy as np
 import ollama
-import requests
 import hashlib
 import json
 
@@ -472,10 +470,7 @@ def signin_page():
             if st.button("Create Account", key="go_signup"):
                 st.session_state.auth_page = "signup"
                 st.rerun()
-        with col2:
-            if st.button("Forgot Password", key="go_forgot"):
-                st.session_state.auth_page = "forgot"
-                st.rerun()
+        
         st.markdown("<div class='auth-footer'>🔒 Fully offline · No data leaves your machine</div>", unsafe_allow_html=True)
         st.markdown("</div>", unsafe_allow_html=True)
 
@@ -599,23 +594,33 @@ def make_chunks(text, size=600, overlap=100):
 
 def build_index(chunks):
     emb = embed_model.encode(chunks, show_progress_bar=False).astype(np.float32)
-    faiss.normalize_L2(emb)
-    idx = faiss.IndexFlatIP(emb.shape[1])
-    idx.add(emb)
-    return idx
+    norms = np.linalg.norm(emb, axis=1, keepdims=True)
+    emb = emb / np.maximum(norms, 1e-12)
+    return emb
 
 def retrieve(question, chunks, index, k=7):
     q = embed_model.encode([question]).astype(np.float32)
-    faiss.normalize_L2(q)
-    scores, ids = index.search(q, k)
-    return [(chunks[i], float(scores[0][j])) for j, i in enumerate(ids[0]) if i < len(chunks)]
+    norms = np.linalg.norm(q, axis=1, keepdims=True)
+    q = q / np.maximum(norms, 1e-12)
+
+    scores = np.dot(index, q[0])
+    ids = np.argsort(scores)[::-1][:k]
+
+    return [(chunks[i], float(scores[i])) for i in ids if i < len(chunks)]
 
 def check_relevance(question, chunks, index, threshold=0.20):
+
     q = embed_model.encode([question]).astype(np.float32)
-    faiss.normalize_L2(q)
-    scores, _ = index.search(q, 3)
-    best = float(scores[0][0]) if len(scores[0]) > 0 else 0.0
+
+    norms = np.linalg.norm(q, axis=1, keepdims=True)
+    q = q / np.maximum(norms, 1e-12)
+
+    scores = np.dot(index, q[0])
+
+    best = float(np.max(scores)) if len(scores) > 0 else 0.0
+
     return best >= threshold
+
 def get_answer(question, context):
     prompt = f"""Use ONLY the information in the document below.
 
